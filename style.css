@@ -1,0 +1,207 @@
+/* ============= BASIC RESET ============= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f6f8fb;
+  color: #222;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+/* ============= DARK MODE ============= */
+body.dark-mode {
+  background: #121212;
+  color: #eee;
+}
+
+body.dark-mode section,
+body.dark-mode .bonus-tips,
+body.dark-mode .modal-content {
+  background: #1e1e1e;
+  color: #f5f5f5;
+}
+
+body.dark-mode header {
+  background: #1d78ac;
+}
+
+/* ============= HEADER ============= */
+header {
+  background: #2985c1;
+  color: #fff;
+  padding: 2rem 1rem 1rem;
+  text-align: center;
+}
+
+header button {
+  margin-top: 1em;
+  background: #ffd600;
+  color: #275;
+  padding: 0.5em 1em;
+  border-radius: 0.5em;
+  cursor: pointer;
+  transition: transform 0.2s;
+  font-weight: 600;
+  border: none;
+}
+
+header button:hover {
+  transform: scale(1.05);
+}
+
+/* ============= MAIN CONTENT ============= */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1em;
+}
+
+/* ============= SECTIONS ============= */
+section {
+  background: #fff;
+  padding: 1.5em;
+  border-radius: 1em;
+  margin-bottom: 2em;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s ease-out,
+    background 0.3s,
+    color 0.3s;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section h2 {
+  color: #326495;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0.5em;
+}
+
+section h3 {
+  color: #555;
+  margin-top: 1.5em;
+}
+
+/* ============= IMAGES ============= */
+img {
+  max-width: 100%;
+  height: auto;
+  margin: 1em auto;
+  display: block;
+  border-radius: 1em;
+  box-shadow: 0 4px 18px rgba(60,60,94,0.12);
+
+  /* makes images SHARP on all devices */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* ============= BUTTONS ============= */
+button {
+  background: #ffd600;
+  border: none;
+  border-radius: 0.6em;
+  padding: 0.6em 1.1em;
+  color: #275;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(77,77,110,0.13);
+  transition: background 0.2s, transform 0.2s;
+  display: block;
+  margin: 1em auto;
+}
+
+button:hover {
+  background: #ffa500;
+  transform: scale(1.05);
+}
+
+.audio-controls, .tip-buttons {
+  text-align: center;
+  margin-top: 0.5em;
+}
+
+/* ============= MODAL (POPUP) ============= */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(60,60,60,0.35);
+  backdrop-filter: blur(2px);
+}
+
+body.dark-mode .modal {
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 6% auto;
+  padding: 2em 1.2em 1.3em;
+  border-radius: 1.1em;
+  max-width: 420px;
+  position: relative;
+  box-shadow: 0 8px 36px rgba(47,40,41,0.11);
+}
+
+.close {
+  color: #e00;
+  font-size: 2em;
+  font-weight: bold;
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  cursor: pointer;
+}
+
+/* ============= BONUS TIPS ============= */
+.bonus-tips {
+  background: #fffbe6;
+  padding: 1.5em;
+  border-radius: 1em;
+  margin-bottom: 2em;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* ============= RESPONSIVE FOR PHONES + TABLETS ============= */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.7rem;
+  }
+
+  header p {
+    font-size: 1rem;
+  }
+
+  button {
+    font-size: 1rem;
+    padding: 0.7em 1.2em;
+  }
+
+  .modal-content {
+    width: 92%;
+  }
+
+  section {
+    padding: 1.2em;
+  }
+}
